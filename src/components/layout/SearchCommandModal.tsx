@@ -63,7 +63,8 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({ isOpen, 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[85] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
+          data-lenis-prevent
+          className="fixed inset-0 z-[85] bg-black/75 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4 overscroll-contain"
         >
           <motion.div
             role="dialog"
@@ -94,7 +95,7 @@ export const SearchCommandModal: React.FC<SearchCommandModalProps> = ({ isOpen, 
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-4 space-y-5">
+            <div data-lenis-prevent className="max-h-[60vh] overflow-y-auto overscroll-contain p-4 space-y-5">
               {matchedCats.length > 0 && (
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2 px-1">

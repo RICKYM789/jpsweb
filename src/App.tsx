@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
@@ -72,6 +72,7 @@ export function App() {
   const [videoState, setVideoState] = useState<{ youtubeId: string | null; title?: string }>({
     youtubeId: null,
   });
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -79,6 +80,7 @@ export function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -90,8 +92,28 @@ export function App() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  const anyModalOpen = quoteState.open || searchOpen || Boolean(videoState.youtubeId);
+
+  useEffect(() => {
+    if (anyModalOpen) {
+      lenisRef.current?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+    };
+  }, [anyModalOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

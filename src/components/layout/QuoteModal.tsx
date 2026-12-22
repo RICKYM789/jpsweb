@@ -63,30 +63,32 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, initialProduct, 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+          data-lenis-prevent
+          className="fixed inset-0 z-[80] overflow-y-auto overscroll-contain bg-black/75 backdrop-blur-md"
           onClick={onClose}
         >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="WhatsApp Factory Quote Builder"
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: INDUSTRIAL_EASE }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-lg rounded-3xl bg-[#11151E] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.8)] overflow-hidden"
-          >
-            <div className="h-1.5 bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500" />
-            <button
-              onClick={onClose}
-              aria-label="Close quote modal"
-              className="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+          <div className="min-h-full flex items-center justify-center p-4 py-8">
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="WhatsApp Factory Quote Builder"
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={{ duration: 0.3, ease: INDUSTRIAL_EASE }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg rounded-3xl bg-[#11151E] border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.8)] overflow-hidden"
             >
-              <X className="w-5 h-5" />
-            </button>
+              <div className="h-1.5 bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500" />
+              <button
+                onClick={onClose}
+                aria-label="Close quote modal"
+                className="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
 
-            <div className="p-6 sm:p-8 max-h-[88vh] overflow-y-auto">
+              <div data-lenis-prevent className="p-6 sm:p-8 overscroll-contain">
               {submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -264,8 +266,9 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({ isOpen, initialProduct, 
                   </form>
                 </>
               )}
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
