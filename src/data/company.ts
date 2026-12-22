@@ -278,19 +278,19 @@ export interface WhatsAppEnquiryParams {
 }
 
 export function buildWhatsAppMessage(params: WhatsAppEnquiryParams = {}): string {
-  const lines: string[] = ['*Hello J.P.S. Industries (Coimbatore),*', 'I would like to enquire about:'];
+  const lines: string[] = ['Hello J.P.S. Industries (Coimbatore),', 'I would like to enquire about:'];
 
-  if (params.product) lines.push(`• *Machine:* ${params.product}`);
-  if (params.category) lines.push(`• *Category:* ${params.category}`);
-  if (params.price) lines.push(`• *Listed Price:* ${params.price}`);
-  if (params.capacity) lines.push(`• *Capacity / Qty:* ${params.capacity}`);
-  if (params.phase) lines.push(`• *Power / Heating:* ${params.phase}`);
-  if (params.name) lines.push(`• *Name:* ${params.name}`);
-  if (params.phone) lines.push(`• *Phone:* ${params.phone}`);
-  if (params.message) lines.push(`• *Requirement:* ${params.message}`);
+  if (params.product) lines.push(`- Machine: ${params.product}`);
+  if (params.category) lines.push(`- Category: ${params.category}`);
+  if (params.price) lines.push(`- Listed Price: ${params.price}`);
+  if (params.capacity) lines.push(`- Capacity / Qty: ${params.capacity}`);
+  if (params.phase) lines.push(`- Power / Heating: ${params.phase}`);
+  if (params.name) lines.push(`- Name: ${params.name}`);
+  if (params.phone) lines.push(`- Phone: ${params.phone}`);
+  if (params.message) lines.push(`- Requirement: ${params.message}`);
 
   if (lines.length === 2) {
-    lines.push('• Commercial food processing machinery pricing & catalogue details.');
+    lines.push('- Commercial food processing machinery pricing & catalogue details.');
   }
 
   lines.push('', 'Please share the best factory quotation and availability.');
