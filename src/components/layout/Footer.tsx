@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe2, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { COMPANY_INFO } from '../../data/company';
+import { ArrowUpRight, Globe2, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { buildWhatsAppUrl, COMPANY_INFO } from '../../data/company';
 import { CATEGORIES } from '../../data/catalog';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 interface FooterProps {
   onOpenQuote: (productName?: string) => void;
@@ -88,6 +89,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
                 </span>
               </a>
               <div className="flex items-center gap-2.5">
+                <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-sm text-emerald-300 hover:text-emerald-200 transition-colors"
+                >
+                  {COMPANY_INFO.whatsappDisplay}
+                </a>
+                <span className="text-xs text-slate-400">• WhatsApp Enquiry</span>
+              </div>
+              <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                 <a
                   href={`tel:${COMPANY_INFO.phone}`}
@@ -104,10 +117,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             </div>
             <button
               onClick={() => onOpenQuote()}
-              className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-300 text-xs font-semibold transition-all cursor-pointer"
+              className="mt-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold transition-all cursor-pointer"
             >
-              <Mail className="w-4 h-4" />
-              Send Business Enquiry
+              <WhatsAppIcon className="w-4 h-4" />
+              Enquire on WhatsApp
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowUpRight, PlayCircle } from 'lucide-react';
 import { Product } from '../../data/catalog';
+import { buildWhatsAppUrl } from '../../data/company';
 import { TiltCard } from '../motion/MotionPrimitives';
 import { MachineImage } from '../ui/MachineImage';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 interface ProductCardProps {
   product: Product;
@@ -141,11 +143,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             onClick={() => onOpenQuote(product.name)}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-slate-950 text-xs font-bold shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold shadow-sm transition-all cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Get Quote</span>
+            <WhatsAppIcon className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
           </button>
+          <a
+            href={buildWhatsAppUrl({
+              product: product.name,
+              category: product.categoryName,
+              price: `${product.priceDisplay} / ${product.unit}`,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Chat directly on WhatsApp"
+            aria-label={`Direct WhatsApp chat for ${product.name}`}
+            className={`p-2.5 rounded-xl border transition-colors ${
+              isLight
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+            }`}
+          >
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     </TiltCard>

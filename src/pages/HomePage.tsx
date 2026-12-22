@@ -17,7 +17,8 @@ import {
   Wrench,
 } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/catalog';
-import { COMPANY_INFO, PRODUCT_VIDEOS, REVIEWS } from '../data/company';
+import { buildWhatsAppUrl, COMPANY_INFO, PRODUCT_VIDEOS, REVIEWS } from '../data/company';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import {
   AnimatedCounter,
   INDUSTRIAL_EASE,
@@ -65,8 +66,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
     return PRODUCTS.filter((p) => p.categorySlug === activeTab).slice(0, 6);
   }, [activeTab]);
 
+  const quickWaUrl = buildWhatsAppUrl({
+    name: quickName.trim() || undefined,
+    phone: quickPhone.trim() || undefined,
+    message: quickReq.trim() || undefined,
+  });
+
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    window.open(quickWaUrl, '_blank', 'noopener,noreferrer');
     setQuickSent(true);
   };
 
@@ -132,17 +140,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
 
                 <button
                   onClick={() => onOpenQuote()}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/8 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-sm transition-all cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Get Factory Quote</span>
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                  <span>WhatsApp Quote</span>
                 </button>
 
                 <a
                   href={`tel:${COMPANY_INFO.phone}`}
-                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 font-mono text-sm transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-mono text-sm transition-all"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-4 h-4 text-amber-400" />
                   <span>{COMPANY_INFO.phone}</span>
                 </a>
               </motion.div>
@@ -667,6 +675,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
               </p>
               <div className="pt-2 space-y-2 text-xs text-slate-400">
                 <div className="flex items-center gap-2">
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-300 hover:text-emerald-200 font-mono font-semibold"
+                  >
+                    WhatsApp: {COMPANY_INFO.whatsappDisplay}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-amber-400" />
                   <span>{COMPANY_INFO.address}</span>
                 </div>
@@ -685,20 +704,31 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
                 <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-6 text-center space-y-3">
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
                   <div className="font-display font-bold text-lg text-white">
-                    Requirement Received!
+                    WhatsApp Enquiry Ready!
                   </div>
                   <p className="text-xs text-slate-300">
-                    Thank you {quickName}. Our sales desk will call you on {quickPhone} shortly.
+                    Thank you {quickName}. Continue in WhatsApp ({COMPANY_INFO.whatsappDisplay}) to send your requirement directly to our sales desk.
                   </p>
-                  <button
-                    onClick={() => {
-                      setQuickSent(false);
-                      setQuickReq('');
-                    }}
-                    className="px-4 py-2 rounded-xl bg-white/10 text-xs text-white cursor-pointer"
-                  >
-                    Send Another Enquiry
-                  </button>
+                  <div className="flex flex-wrap justify-center gap-2 pt-1">
+                    <a
+                      href={quickWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                      Open WhatsApp
+                    </a>
+                    <button
+                      onClick={() => {
+                        setQuickSent(false);
+                        setQuickReq('');
+                      }}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 text-xs text-white cursor-pointer"
+                    >
+                      Edit Enquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleQuickSubmit} className="space-y-3">
@@ -708,7 +738,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
                     value={quickReq}
                     onChange={(e) => setQuickReq(e.target.value)}
                     placeholder="Describe your machinery requirement (e.g., 20L Tilting Wet Grinder, 50 kg Roaster, Poultry Defeatherer)..."
-                    className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-500 resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500 resize-none"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
@@ -717,7 +747,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
                       value={quickName}
                       onChange={(e) => setQuickName(e.target.value)}
                       placeholder="Your Name"
-                      className="px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
+                      className="px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder:text-slate-500"
                     />
                     <input
                       type="tel"
@@ -725,14 +755,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenQuote, onPlayVideo }) 
                       value={quickPhone}
                       onChange={(e) => setQuickPhone(e.target.value)}
                       placeholder="+91 Phone Number"
-                      className="px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-amber-400 focus:outline-none text-sm text-white font-mono placeholder:text-slate-500"
+                      className="px-4 py-3 rounded-xl bg-black/40 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm text-white font-mono placeholder:text-slate-500"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-bold text-sm shadow-lg hover:brightness-105 transition-all cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition-all cursor-pointer"
                   >
-                    Send Requirement Now →
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>Enquire Now on WhatsApp →</span>
                   </button>
                 </form>
               )}

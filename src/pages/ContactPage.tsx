@@ -6,12 +6,12 @@ import {
   Clock,
   MapPin,
   Phone,
-  Send,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/company';
+import { buildWhatsAppUrl, COMPANY_INFO } from '../data/company';
 import { CATEGORIES } from '../data/catalog';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { PrecisionReveal } from '../components/motion/MotionPrimitives';
 
 export const ContactPage: React.FC = () => {
@@ -24,8 +24,17 @@ export const ContactPage: React.FC = () => {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const whatsappUrl = buildWhatsAppUrl({
+    category: form.category,
+    capacity: form.capacity.trim() || undefined,
+    name: form.name.trim() || undefined,
+    phone: form.phone.trim() || undefined,
+    message: form.message.trim() || undefined,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
@@ -62,6 +71,26 @@ export const ContactPage: React.FC = () => {
                     <div className="text-xs text-slate-500">Contact Person</div>
                     <div className="font-display font-bold text-lg text-slate-950">
                       {COMPANY_INFO.manager}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+                    <WhatsAppIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500">WhatsApp Enquiry (Instant Quote)</div>
+                    <a
+                      href={buildWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono font-bold text-xl text-emerald-700 hover:text-emerald-600 transition-colors"
+                    >
+                      {COMPANY_INFO.whatsappDisplay}
+                    </a>
+                    <div className="text-xs text-emerald-600 font-medium mt-0.5">
+                      Tap to chat directly on WhatsApp
                     </div>
                   </div>
                 </div>
@@ -146,19 +175,33 @@ export const ContactPage: React.FC = () => {
                       <CheckCircle2 className="w-9 h-9" />
                     </div>
                     <h2 className="font-display text-2xl font-bold text-slate-950">
-                      Quote Request Submitted!
+                      WhatsApp Enquiry Ready!
                     </h2>
                     <p className="text-sm text-slate-600 max-w-md mx-auto">
-                      Thank you, <strong>{form.name}</strong>. We have logged your enquiry for{' '}
-                      <strong>{form.category}</strong>. Our team will reach out on{' '}
-                      <span className="font-mono">{form.phone}</span>.
+                      Thank you, <strong>{form.name}</strong>. Your enquiry for{' '}
+                      <strong>{form.category}</strong> is ready to send on WhatsApp{' '}
+                      <span className="font-mono font-semibold text-emerald-700">
+                        ({COMPANY_INFO.whatsappDisplay})
+                      </span>
+                      .
                     </p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="px-5 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-semibold cursor-pointer"
-                    >
-                      Submit Another Enquiry
-                    </button>
+                    <div className="flex flex-wrap justify-center gap-3 pt-2">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-md"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        Open WhatsApp Chat
+                      </a>
+                      <button
+                        onClick={() => setSubmitted(false)}
+                        className="px-5 py-3 rounded-xl bg-slate-950 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Edit Enquiry
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
@@ -254,10 +297,10 @@ export const ContactPage: React.FC = () => {
 
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-bold text-sm shadow-lg hover:brightness-105 transition-all cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition-all cursor-pointer"
                       >
-                        <Send className="w-4 h-4" />
-                        Send Enquiry Now
+                        <WhatsAppIcon className="w-4 h-4" />
+                        Send Enquiry on WhatsApp ({COMPANY_INFO.whatsappDisplay})
                       </button>
                     </form>
                   </>

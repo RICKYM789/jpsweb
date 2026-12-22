@@ -12,8 +12,9 @@ import {
   Truck,
 } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
-import { COMPANY_INFO } from '../data/company';
+import { buildWhatsAppUrl, COMPANY_INFO } from '../data/company';
 import { MachineImage } from '../components/ui/MachineImage';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { ProductCard } from '../components/products/ProductCard';
 import { INDUSTRIAL_EASE, PrecisionReveal } from '../components/motion/MotionPrimitives';
 
@@ -156,12 +157,25 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             {/* CTAs */}
             <div className="flex flex-wrap gap-3">
+              <a
+                href={buildWhatsAppUrl({
+                  product: product.name,
+                  category: product.categoryName,
+                  price: `${product.priceDisplay} / ${product.unit}`,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[220px] inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition-all"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                Enquire on WhatsApp ({COMPANY_INFO.whatsappDisplay})
+              </a>
               <button
                 onClick={() => onOpenQuote(product.name)}
-                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 font-bold text-sm shadow-lg hover:brightness-105 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-slate-950 font-bold text-sm shadow-md transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
-                Yes! I am Interested — Get Best Quote
+                Custom Quote
               </button>
               <a
                 href={`tel:${COMPANY_INFO.phone}`}

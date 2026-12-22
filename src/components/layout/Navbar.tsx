@@ -12,8 +12,9 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../../data/company';
+import { buildWhatsAppUrl, COMPANY_INFO } from '../../data/company';
 import { CATEGORIES } from '../../data/catalog';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 import { MagneticButton, INDUSTRIAL_EASE } from '../motion/MotionPrimitives';
 
 interface NavbarProps {
@@ -81,14 +82,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenQuote }) => 
           </div>
           <div className="flex items-center gap-4">
             <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 transition-colors font-mono"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400" />
+              <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>
+            </a>
+            <span className="text-slate-700">|</span>
+            <a
               href={`tel:${COMPANY_INFO.phone}`}
               className="flex items-center gap-1.5 text-slate-200 hover:text-amber-400 transition-colors font-mono"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400" />
               <span>{COMPANY_INFO.phone}</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                {COMPANY_INFO.responseRate}
-              </span>
             </a>
           </div>
         </div>
@@ -287,6 +295,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenQuote }) => 
               ))}
               <div className="pt-2 flex flex-col gap-2">
                 <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-sm font-mono font-semibold"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                  WhatsApp {COMPANY_INFO.whatsappDisplay}
+                </a>
+                <a
                   href={`tel:${COMPANY_INFO.phone}`}
                   className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-slate-100 text-sm font-mono"
                 >
@@ -300,7 +317,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenQuote }) => 
                   }}
                   className="w-full px-4 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-semibold text-sm cursor-pointer"
                 >
-                  Request Instant Quote
+                  WhatsApp Quote Builder
                 </button>
               </div>
             </div>

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Zap } from 'lucide-react';
 import { PRODUCTS, Product } from '../../data/catalog';
 import { MachineImage } from '../ui/MachineImage';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 interface HeroCoverflowStageProps {
   onOpenQuote: (productName: string) => void;
@@ -138,10 +139,10 @@ export const HeroCoverflowStage: React.FC<HeroCoverflowStageProps> = ({ onOpenQu
                         e.stopPropagation();
                         onOpenQuote(item.name);
                       }}
-                      className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Quote
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                      WhatsApp
                     </button>
                   </div>
                 )}

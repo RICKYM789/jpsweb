@@ -6,6 +6,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { QuoteModal } from './components/layout/QuoteModal';
 import { SearchCommandModal } from './components/layout/SearchCommandModal';
+import { WhatsAppDock } from './components/layout/WhatsAppDock';
 import { VideoTheatreModal } from './components/home/VideoTheatreModal';
 import { ScrollGaugeBar, INDUSTRIAL_EASE } from './components/motion/MotionPrimitives';
 import { HomePage } from './pages/HomePage';
@@ -124,6 +125,8 @@ export function App() {
         <AnimatedRoutes onOpenQuote={handleOpenQuote} onPlayVideo={handlePlayVideo} />
 
         <Footer onOpenQuote={handleOpenQuote} />
+
+        <WhatsAppDock onOpenQuote={handleOpenQuote} />
 
         <QuoteModal
           isOpen={quoteState.open}

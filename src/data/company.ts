@@ -31,6 +31,9 @@ export const COMPANY_INFO = {
   mapsUrl: 'https://www.google.com/maps?q=11.01911200,76.98740000',
   coordinates: { lat: 11.019112, lng: 76.9874 },
   phone: '08043885318',
+  whatsappNumber: '9629234556',
+  whatsappE164: '919629234556',
+  whatsappDisplay: '+91 96292 34556',
   responseRate: '74% Response Rate',
   manager: 'Santhosh (Manager)',
   ceo: 'Senthilkumar Kavitha',
@@ -262,3 +265,40 @@ export const PRODUCT_VIDEOS: VideoDemo[] = [
     durationLabel: 'Tilting Mechanism',
   },
 ];
+
+export interface WhatsAppEnquiryParams {
+  product?: string;
+  category?: string;
+  price?: string;
+  name?: string;
+  phone?: string;
+  capacity?: string;
+  phase?: string;
+  message?: string;
+}
+
+export function buildWhatsAppMessage(params: WhatsAppEnquiryParams = {}): string {
+  const lines: string[] = ['*Hello J.P.S. Industries (Coimbatore),*', 'I would like to enquire about:'];
+
+  if (params.product) lines.push(`• *Machine:* ${params.product}`);
+  if (params.category) lines.push(`• *Category:* ${params.category}`);
+  if (params.price) lines.push(`• *Listed Price:* ${params.price}`);
+  if (params.capacity) lines.push(`• *Capacity / Qty:* ${params.capacity}`);
+  if (params.phase) lines.push(`• *Power / Heating:* ${params.phase}`);
+  if (params.name) lines.push(`• *Name:* ${params.name}`);
+  if (params.phone) lines.push(`• *Phone:* ${params.phone}`);
+  if (params.message) lines.push(`• *Requirement:* ${params.message}`);
+
+  if (lines.length === 2) {
+    lines.push('• Commercial food processing machinery pricing & catalogue details.');
+  }
+
+  lines.push('', 'Please share the best factory quotation and availability.');
+  return lines.join('\n');
+}
+
+export function buildWhatsAppUrl(params: WhatsAppEnquiryParams = {}): string {
+  const text = encodeURIComponent(buildWhatsAppMessage(params));
+  return `https://wa.me/${COMPANY_INFO.whatsappE164}?text=${text}`;
+}
+
