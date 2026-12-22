@@ -165,23 +165,23 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-[220px] inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg transition-all"
+                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm whitespace-nowrap shadow-lg transition-all"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                Enquire on WhatsApp ({COMPANY_INFO.whatsappDisplay})
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                WhatsApp Enquiry
               </a>
               <button
                 onClick={() => onOpenQuote(product.name)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-slate-950 font-bold text-sm shadow-md transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-slate-950 font-bold text-sm whitespace-nowrap shadow-md transition-all cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" />
+                <Sparkles className="w-4 h-4 shrink-0" />
                 Custom Quote
               </button>
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-sm font-semibold whitespace-nowrap transition-colors"
               >
-                <Phone className="w-4 h-4 text-amber-400" />
+                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
                 {COMPANY_INFO.phone}
               </a>
             </div>

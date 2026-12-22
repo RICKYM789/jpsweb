@@ -39,7 +39,7 @@ export const WhatsAppDock: React.FC<WhatsAppDockProps> = ({ onOpenQuote }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.94 }}
             transition={{ duration: 0.24, ease: INDUSTRIAL_EASE }}
-            className="w-[330px] sm:w-[360px] rounded-3xl bg-[#10141D]/98 backdrop-blur-2xl border border-emerald-500/30 shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden"
+            className="w-[330px] sm:w-[360px] rounded-3xl bg-[#0F141D] border border-emerald-500/35 shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden"
           >
             {/* Header */}
             <div className="px-5 py-4 bg-gradient-to-r from-emerald-600/25 via-emerald-500/15 to-transparent border-b border-white/10 flex items-center justify-between">
